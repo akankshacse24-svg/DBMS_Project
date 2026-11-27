@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Assignments</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+
+<div class="topbar">
+<div class="menu" onclick="toggleMenu()">☰</div>
+<div class="title">Assignments</div>
+<div class="profile" onclick="toggleProfile()">⚪</div>
+</div>
+
+<div id="sidebar" class="sidebar">
+<a href="/faculty">Dashboard</a>
+<a href="/faculty_courses">Courses</a>
+<a href="/faculty_assignments">Assignments</a>
+<a href="/faculty_grades">Grades</a>
+</div>
+
+<div id="profilemenu" class="profilemenu">
+<a href="/profile">Profile</a>
+<a href="/logout">Logout</a>
+</div>
+
+<div class="content-box">
+
+<h2>Add Assignment</h2>
+
+<form action="/add_assignment" method="POST">
+<input type="number" name="course_id" placeholder="Course ID" required>
+<input type="text" name="title" placeholder="Title" required>
+<input type="text" name="description" placeholder="Description" required>
+<input type="date" name="due_date" required>
+<button type="submit">Add Assignment</button>
+</form>
+
+<hr>
+
+<h2>Existing Assignments</h2>
+
+{% for row in assignments %}
+<p>
+ID: {{ row[0] }} |
+Course: {{ row[1] }} |
+{{ row[2] }} |
+Due: {{ row[4] }}
+
+<a href="/delete_assignment/{{ row[0] }}">Delete</a>
+</p>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

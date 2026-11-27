@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Faculty Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+
+<div class="topbar">
+<div class="menu" onclick="toggleMenu()">☰</div>
+<div class="title">Faculty Panel</div>
+<div class="profile" onclick="toggleProfile()">⚪</div>
+</div>
+
+<div class="dashboard-buttons">
+<a href="/faculty_courses"><button>Manage Courses</button></a>
+<a href="/faculty_assignments"><button>Upload Assignments</button></a>
+<a href="/faculty_grades"><button>Enter Grades</button></a>
+</div>
+
+</body>
+</html>

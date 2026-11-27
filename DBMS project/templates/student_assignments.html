@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Assignments</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+
+<div class="topbar">
+<div class="menu" onclick="toggleMenu()">☰</div>
+<div class="title">Assignments</div>
+<div class="profile" onclick="toggleProfile()">⚪</div>
+</div>
+
+<div id="sidebar" class="sidebar">
+<a href="/student">Dashboard</a>
+<a href="/student_courses">Courses</a>
+<a href="/student_assignments">Assignments</a>
+<a href="/student_grades">Grades</a>
+</div>
+
+<div id="profilemenu" class="profilemenu">
+<a href="/profile">Profile</a>
+<a href="/logout">Logout</a>
+</div>
+
+<div class="content-box">
+<h2>Assignments</h2>
+<ul>
+<li>DBMS - ER Diagram</li>
+<li>OS - CPU Scheduling</li>
+<li>CN - Network Topology</li>
+<li>Python - Calculator</li>
+</ul>
+</div>
+
+</body>
+</html>
